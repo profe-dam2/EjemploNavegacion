@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "EjemploNavegacion.Browser",
   "resources": {
-    "hash": "sha256-J7wlHJFcgwz5hALpU9pLV/yyVWgcjdHm73BglE34KqM=",
+    "hash": "sha256-bnaLunXzYSQgRvEYxZdIrma8Fxf5o4tUaxrUBbQ31V4=",
     "fingerprinting": {
       "Avalonia.Base.2eav6kdf8o.wasm": "Avalonia.Base.wasm",
       "Avalonia.Browser.au7lo187lv.wasm": "Avalonia.Browser.wasm",
@@ -18,8 +18,8 @@
       "Avalonia.Vulkan.2l75i9luwx.wasm": "Avalonia.Vulkan.wasm",
       "CommunityToolkit.Mvvm.s1zts9qztm.wasm": "CommunityToolkit.Mvvm.wasm",
       "DialogHost.Avalonia.gv5n88a76y.wasm": "DialogHost.Avalonia.wasm",
-      "EjemploNavegacion.Browser.t5kpgcslwa.wasm": "EjemploNavegacion.Browser.wasm",
-      "EjemploNavegacion.fgywadox2j.wasm": "EjemploNavegacion.wasm",
+      "EjemploNavegacion.Browser.0povl7yysz.wasm": "EjemploNavegacion.Browser.wasm",
+      "EjemploNavegacion.yp8anruj46.wasm": "EjemploNavegacion.wasm",
       "FluentAvalonia.z9xvg9ukh3.wasm": "FluentAvalonia.wasm",
       "HarfBuzzSharp.ln2x69p5ga.wasm": "HarfBuzzSharp.wasm",
       "Material.Colors.gvppr4mbiq.wasm": "Material.Colors.wasm",
@@ -91,8 +91,8 @@
       "Avalonia.Vulkan.2l75i9luwx.wasm": "sha256-ppsciuGkcFU212qS6uAt8VITBTowff6tipix1NxyY+0=",
       "CommunityToolkit.Mvvm.s1zts9qztm.wasm": "sha256-sBbyU4HF07FpGUWNxZyayFbHNjH1RzhXQ2lvUXXHKA0=",
       "DialogHost.Avalonia.gv5n88a76y.wasm": "sha256-fAULIVt8EIMhvN/Z0VTVeyjVjE7sH14Htp7rLssBOwQ=",
-      "EjemploNavegacion.Browser.t5kpgcslwa.wasm": "sha256-UfIkBKjJMpRoTD1fT2KTjLZvLOzrqKWo/pYiSu8m9hs=",
-      "EjemploNavegacion.fgywadox2j.wasm": "sha256-b9Q/k2+9PsJdZU6/zZk3qBtTS+oLALBc+8zSW1q1/V0=",
+      "EjemploNavegacion.Browser.0povl7yysz.wasm": "sha256-xN/3q15rW+BdtK+YeGUn0V7BBbt8NYxhwcg93xkM3Z8=",
+      "EjemploNavegacion.yp8anruj46.wasm": "sha256-pq3CUwB+VPpoD/s5Tb0L0BmAfBjofAJD1i2g+zlKMl8=",
       "FluentAvalonia.z9xvg9ukh3.wasm": "sha256-yZFRXI4iC02qb3wHNEuyDGhEmn+EBKKTjNHzPBA5v4c=",
       "HarfBuzzSharp.ln2x69p5ga.wasm": "sha256-seVYILUS3cYpceTupi+r0t5pULUoso/D/mKUZ/nGC9M=",
       "Material.Colors.gvppr4mbiq.wasm": "sha256-xAWtvdK3ldfGCEH7sKko64OCwgI/CpS99BAULe1jBvk=",
