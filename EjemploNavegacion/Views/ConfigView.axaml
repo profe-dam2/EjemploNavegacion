@@ -1,0 +1,19 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:EjemploNavegacion.ViewModels"
+             mc:Ignorable="d"
+             x:DataType="vm:ConfigViewModel"
+             d:DesignWidth="1280"
+             d:DesignHeight="720"
+             x:Class="EjemploNavegacion.Views.ConfigView">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:ConfigViewModel />
+    </Design.DataContext>
+    <Grid Background="Blue">
+        <Button Width="200" Content="IR A HOME" Command="{Binding GoToHomeCommand}"></Button>
+    </Grid>
+</UserControl>

@@ -1,0 +1,89 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="clr-namespace:Material.Styles.Controls;assembly=Material.Styles"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d"
+             d:DesignWidth="1280"
+             d:DesignHeight="720"
+             x:Class="EjemploNavegacion.Views.HBOView">
+    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <Grid.Background>
+            <ImageBrush Stretch="UniformToFill" Source="avares://EjemploNavegacion/Assets/fondomorado.jpg"/>
+        </Grid.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="220"/>
+        </Grid.ColumnDefinitions>
+        
+        <!--COLUMNA 1-->
+        <StackPanel Orientation="Vertical" 
+                    Width="50" Margin="20" 
+                    HorizontalAlignment="Left">
+            <Image Source="avares://EjemploNavegacion/Assets/ercilogo2.png"/>
+        </StackPanel>
+        
+        <!--COLUMNA 2-->
+        <Grid Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock Text="Iniciar sesión" Foreground="White" FontSize="44" FontWeight="Bold" HorizontalAlignment="Center"/>
+                <TextBlock Text="Introduce tu dirección de correo electónico para continuar." Margin="10" Foreground="White" FontSize="24" FontWeight="Light" HorizontalAlignment="Center"/>
+                <Border Margin="20" CornerRadius="10"  BoxShadow="0 4 12 0 #80000000">
+                    <Border.Background>
+                        <ImageBrush Stretch="UniformToFill" Source="avares://EjemploNavegacion/Assets/difuminado.jpg"/>
+                    </Border.Background>
+                    <StackPanel Height="300" VerticalAlignment="Center">
+                        
+                        <TextBlock FontSize="24" Margin="40,50,0,0" Text="Correo electrónico" Foreground="White" />    
+                        <TextBox Margin="40,0,0,0" Classes="outline dense" Height="80"
+                                 Width="500" HorizontalAlignment="Left" FontSize="24"
+                                 Theme="{StaticResource OutlineTextBox}" 
+                                 Watermark="Ej.: dam@ercilla.es" VerticalAlignment="Center"/>
+                        <Button Classes="light" FontSize="24" Foreground="WhiteSmoke" 
+                                Content="Continúa" Width="200" HorizontalAlignment="Left" 
+                                Margin="40"
+                                ToolTip.Tip="Button with classes &quot;Light&quot;" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="¿No tienes una cuenta aún?" HorizontalAlignment="Center"
+                           FontSize="22" FontWeight="Bold"/>
+                <TextBlock Text="Si no tienes acceso a nuestra plataforma:" Margin="10" FontSize="22" HorizontalAlignment="Center"/>
+                <HyperlinkButton Theme="{StaticResource MaterialHyperlinkButton}" 
+                                 Content="Crea una cuenta aquí" Margin="0"
+                                 FontSize="22" HorizontalAlignment="Center" FontWeight="Bold"
+                                  />
+            </StackPanel>
+        </Grid>
+        
+        
+        <!--COLUMNA 3-->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Button Content="Suscríbete ya" Theme="{StaticResource MaterialOutlineButton}" Height="50" Margin="20"
+                    FontSize="20" Foreground="Plum"
+                    CornerRadius="16" />
+            <controls:FloatingButton Grid.Row="2"
+                                     Classes="light" 
+                                     Width="70"
+                                     Height="70"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center">
+                <controls:FloatingButton.Content>
+                    <avalonia:MaterialIcon Kind="ChatProcessing"
+                                           Width="40"
+                                           Height="40"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Center" />
+                </controls:FloatingButton.Content>
+            </controls:FloatingButton>
+
+        </Grid>
+    </Grid>
+</UserControl>

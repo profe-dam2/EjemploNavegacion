@@ -1,0 +1,68 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:EjemploNavegacion.ViewModels"
+    xmlns:p1="clr-namespace:Material.Styles.Assists;assembly=Material.Styles"
+    xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+    x:Class="EjemploNavegacion.Views.Dialogs.RegisterDialog"
+    x:DataType="viewModels:RegisterDialogViewModel"
+    mc:Ignorable="d"
+    Width="340" Height="700"
+    d:DesignWidth="340"
+    d:DesignHeight="700">
+    <Design.DataContext>
+        <viewModels:RegisterDialogViewModel />
+    </Design.DataContext>
+    
+    <Grid>
+        <!-- <Grid.Background> -->
+        <!--     <ImageBrush Stretch="UniformToFill" Source="avares://EjemploNavegacion/Assets/gris.jpg"/> -->
+        <!-- </Grid.Background> -->
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="30" Spacing="10">
+            <Image Source="avares://EjemploNavegacion/Assets/logo.png" Width="60"/>
+            <TextBlock
+                Text="DATOS DE REGISTRO"
+                FontSize="25"
+                Foreground="BlueViolet"
+                FontWeight="Black"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,10" />
+            <TextBlock Text="Nombre de usaurio / correo" />
+            <TextBox Classes="filled dense" Theme="{StaticResource FilledTextBox}" 
+                     UseFloatingWatermark="False"
+                     Text="{Binding User.Usuario}"
+                     Watermark="Ej: dam, dam@ercilla.es" />
+            <TextBlock Text="Fecha de nacimiento" Margin="0,10,0,0" />
+            
+            <CalendarDatePicker HorizontalAlignment="Stretch" Foreground="White" 
+                                SelectedDate="{Binding User.FechaNacimiento}"/>
+            
+            
+            <TextBlock Text="Contraseña:" Margin="0,10,0,0" />
+            <TextBox Classes="filled dense" Theme="{StaticResource FilledTextBox}" 
+                     Text="{Binding User.Password}"
+                     UseFloatingWatermark="False" PasswordChar="*"/>
+            
+            <TextBlock Text="Repite contraseña:" Margin="0,10,0,0" />
+            <TextBox Classes="filled dense" Theme="{StaticResource FilledTextBox}" 
+                     Text="{Binding User.PasswordConfirm}"
+                     UseFloatingWatermark="False" PasswordChar="*"/>
+            
+            <StackPanel Orientation="Horizontal" Margin="0,20,0,0" HorizontalAlignment="Center">
+                <Button Content="CREAR" Margin="0,0,5,0"
+                        Width="130"
+                        Command="{Binding RegisterUserCommand}" />
+                <Button
+                    Content="CANCELAR" Classes="light"
+                    Width="130" 
+                    Command="{Binding CloseRegisterDialogCommand}" />
+            </StackPanel>
+            
+        </StackPanel>
+        </Grid>
+        <!--</dialogHostAvalonia:DialogHost.DialogContent>
+    </dialogHostAvalonia:DialogHost>-->
+    
+</UserControl>

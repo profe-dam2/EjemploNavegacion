@@ -1,0 +1,40 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+             xmlns:viewModels="clr-namespace:EjemploNavegacion.ViewModels"
+             xmlns:vm="clr-namespace:EjemploNavegacion.ViewModels"
+             xmlns:p1="clr-namespace:Material.Styles.Assists;assembly=Material.Styles"
+             x:DataType="vm:ErcillaViewModel"
+             mc:Ignorable="d"
+             d:DesignWidth="300"
+             d:DesignHeight="300"
+             x:Class="EjemploNavegacion.Views.Dialogs.RecoverPassDialog">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <viewModels:ErcillaViewModel />
+    </Design.DataContext>
+    <Grid>
+        <dialogHost:DialogHost IsOpen="{Binding IsRecoverPassDialogOpen}" CloseOnClickAway="False">
+            <dialogHost:DialogHost.DialogContent>
+                <Grid Width="300" Height="300">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="RECUPERAR CONTRASEÑA" FontSize="20" HorizontalAlignment="Center" FontWeight="Black"/>
+                        <TextBlock HorizontalAlignment="Center" Text="Por favor indica tu correo de recuperación"
+                                   Margin="10"/>
+                        <TextBox UseFloatingWatermark="True" Classes="outline" HorizontalAlignment="Stretch" Theme="{StaticResource OutlineTextBox}" 
+                                 p1:TextFieldAssist.Label="Correo" Watermark="Ej: dam@gmail.com"
+                                 p1:TextFieldAssist.Hints="{StaticResource TextFieldTip1}" 
+                                 Text="{Binding Email}"  />
+                        <StackPanel Orientation="Horizontal" Margin="0,40,0,0">
+                            <Button Margin="5" Content="ACEPTAR" Width="120" Command="{Binding AceptarCommand}"/>
+                            <Button Margin="5" Content="CANCELAR" Classes="light" Width="120" Command="{Binding CloseRecoverPassDialogCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </dialogHost:DialogHost.DialogContent>
+        </dialogHost:DialogHost>
+    </Grid>
+</UserControl>

@@ -1,0 +1,112 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:EjemploNavegacion.ViewModels"
+             xmlns:p1="clr-namespace:Material.Styles.Assists;assembly=Material.Styles"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:dialogs="clr-namespace:EjemploNavegacion.Views.Dialogs"
+             xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1240" d:DesignHeight="820"
+             x:Class="EjemploNavegacion.Views.ErcillaLoginView"
+             x:DataType="vm:ErcillaViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:ErcillaViewModel />
+  </Design.DataContext>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.Background>
+                <ImageBrush Source="avares://EjemploNavegacion/Assets/fondo.jpg" Stretch="UniformToFill" >
+                    <!-- <ImageBrush.Transform> -->
+                    <!--     <RotateTransform Angle="90" CenterX="200" CenterY="200"/> -->
+                    <!-- </ImageBrush.Transform> -->
+                </ImageBrush>
+            </Grid.Background>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Margin="40">
+                <Image Source="avares://EjemploNavegacion/Assets/logo.png" Width="140"
+                       HorizontalAlignment="Center">
+                    
+                </Image>
+                <TextBlock Text="IES ALONSO DE ERCILLA" FontSize="40"
+                           Margin="20"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" 
+                           TextAlignment="Center" FontWeight="Black" />
+                <TextBlock Text="DESARROLLO MULTIPLATAFORMA" TextWrapping="Wrap" 
+                           TextAlignment="Center"
+                           FontSize="24" HorizontalAlignment="Center"
+                           FontWeight="Black"/>
+            </StackPanel>
+            
+        </Grid>
+        
+        <dialogHostAvalonia:DialogHost 
+            Grid.ColumnSpan="2"
+            ZIndex="3"
+            Identifier="RegisterDialog" CloseOnClickAway="True">
+            <dialogHostAvalonia:DialogHost.DialogContent/>
+        </dialogHostAvalonia:DialogHost>
+        
+        <!--<dialogs:RegisterDialog Name="RDialog" ZIndex="1" Grid.ColumnSpan="2"/>-->
+        <dialogs:RecoverPassDialog IsVisible="False" ZIndex="2" Grid.ColumnSpan="2"/>
+        <Grid Grid.Column="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                        Width="250">
+                <TextBlock Text="LOGIN" HorizontalAlignment="Center" Margin="10"
+                           FontSize="40" FontWeight="Black" Foreground="MediumPurple"/>
+                <TextBox UseFloatingWatermark="True" Background="Transparent"
+                         Classes="clearButton Outlined"
+                         p1:TextFieldAssist.Label="            Usuario/Correo" HorizontalContentAlignment="Center"
+                         Watermark="Escribe nombre de usuario o correo">
+                    <TextBox.InnerLeftContent>
+                        <avalonia:MaterialIcon Margin="0,0,10,0" Kind="Account" 
+                                               VerticalAlignment="Center" 
+                                               Width="25" Height="25"  Padding="0"
+                                               Foreground="MediumPurple"/>
+                    </TextBox.InnerLeftContent>
+                </TextBox>
+
+                <TextBox UseFloatingWatermark="True" Classes="revealPasswordButton" 
+                         p1:TextFieldAssist.Label="            Contraseña" 
+                         Margin="0,0,0,0"
+                         Watermark="Escribe tu contraseña"
+                         HorizontalContentAlignment="Center"
+                         PasswordChar="*">
+                    <TextBox.InnerLeftContent>
+                        <avalonia:MaterialIcon Kind="Key" HorizontalAlignment="Center"  
+                                               VerticalAlignment="Center" 
+                                               Width="25" 
+                                               Margin="0,0,10,0"
+                                               Height="25"
+                                               Foreground="MediumPurple"/>
+                    </TextBox.InnerLeftContent>
+                    </TextBox>
+                
+                <HyperlinkButton Margin="0,20,0,0" 
+                                 Theme="{StaticResource MaterialHyperlinkButton}" 
+                                 Content="¿No recuerdas tu contraseña?" 
+                                 
+                                 ToolTip.Tip="¿No recuerdas tu contraseña?"  
+                                 HorizontalAlignment="Center"/>
+                
+                <HyperlinkButton Theme="{StaticResource MaterialHyperlinkButton}"
+                                 Content="¿No tienes una cuenta?"
+                                 ToolTip.Tip="Pulsa aquí para crear tu cuenta"
+                                 HorizontalAlignment="Center"
+                                 Command="{Binding AbrirRegistroDialogCommand}"
+                                 />
+                <Button Theme="{StaticResource MaterialOutlineButton}" 
+                        Margin="0,40,0,10"
+                        Classes="light" Content="ENTRAR"  FontSize="17" Width="150"
+                        ToolTip.Tip="Button with classes &quot;Light&quot; and &quot;Outline&quot;" />
+            </StackPanel>
+        </Grid>
+        
+        
+    </Grid>
+</UserControl>
